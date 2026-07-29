@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SSS Trade Calculator</title>
+
+<style>
+body{
+    margin:0;
+    background:#081529;
+    font-family:Arial;
+    color:white;
+}
+
+header{
+    text-align:center;
+    padding:20px;
+    font-size:32px;
+    font-weight:bold;
+    background:#0d2345;
+    color:#4ea3ff;
+}
+
+.top{
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    margin:20px;
+}
+
+.score{
+    text-align:center;
+}
+
+.score h1{
+    margin:0;
+    color:#ffd54a;
+}
+
+.result{
+    text-align:center;
+    font-size:28px;
+    font-weight:bold;
+    color:#3cff79;
+}
+
+.container{
+    display:flex;
+    justify-content:space-around;
+    flex-wrap:wrap;
+    gap:20px;
+    padding:20px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,80px);
+    grid-template-rows:repeat(3,80px);
+    gap:8px;
+}
+
+.slot{
+    background:#10284f;
+    border:2px solid #4ea3ff;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:34px;
+    cursor:pointer;
+}
+
+.slot:hover{
+    background:#16386b;
+}
+</style>
+</head>
+
+<body>
+
+<header>SSS VALUES</header>
+
+<div class="top">
+
+<div class="score">
+<h1 id="left">0</h1>
+Sua Oferta
+</div>
+
+<div class="result" id="status">
+FAIR
+</div>
+
+<div class="score">
+<h1 id="right">0</h1>
+Oferta Deles
+</div>
+
+</div>
+
+<div class="container">
+
+<div class="grid">
+<div class="slot" onclick="addLeft()">+</div>
+<div class="slot"></div>
+<div class="slot"></div>
+<div class="slot"></div>
+<div class="slot"></div>
+<div class="slot"></div>
+<div class="slot"></div>
+<div class="slot"></div>
+<div class="slot"></div>
+</div>
+
+<div class="grid">
+<div class="slot" onclick="addRight()">+</div>
+<div class="slot"></div>
+<div class="slot"></div>
+<div class="slot"></div>
+<div class="slot"></div>
+<div class="slot"></div>
+<div class="slot"></div>
+<div class="slot"></div>
+<div class="slot"></div>
+</div>
+
+</div>
+
+<script>
+
+let minhaOferta=0;
+let ofertaDeles=0;
+
+function addLeft(){
+
+let valor=Number(prompt("Valor da skin:"));
+
+if(!valor)return;
+
+minhaOferta+=valor;
+
+left.innerHTML=minhaOferta.toLocaleString();
+
+check();
+
+}
+
+function addRight(){
+
+let valor=Number(prompt("Valor da skin:"));
+
+if(!valor)return;
+
+ofertaDeles+=valor;
+
+right.innerHTML=ofertaDeles.toLocaleString();
+
+check();
+
+}
+
+function check(){
+
+let dif=ofertaDeles-minhaOferta;
+
+if(Math.abs(dif)<=50000){
+
+status.innerHTML="🟡 FAIR";
+status.style.color="#FFD54A";
+
+}else if(dif>0){
+
+status.innerHTML="🟢 WIN";
+status.style.color="#44ff88";
+
+}else{
+
+status.innerHTML="🔴 LOSE";
+status.style.color="#ff5555";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
